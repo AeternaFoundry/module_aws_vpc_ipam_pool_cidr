@@ -13,5 +13,13 @@ resource "aws_vpc_ipam_pool_cidr" "vpc_ipam_pool_cidrs" {
       signature = cidr_authorization_context.value.signature
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

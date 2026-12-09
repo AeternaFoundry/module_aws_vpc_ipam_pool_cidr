@@ -10,6 +10,9 @@ Optional:
     - cidr_authorization_context (block):
         - message (optional)
         - signature (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -20,6 +23,10 @@ EOT
     cidr_authorization_context = optional(object({
       message   = optional(string)
       signature = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {
